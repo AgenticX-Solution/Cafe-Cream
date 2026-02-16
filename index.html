@@ -217,6 +217,13 @@
             padding: 30px;
             color: #555;
             font-size: 0.8rem;
+            line-height: 1.6;
+        }
+        
+        .insta-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
         }
 
         /* Helper for Search hiding */
@@ -227,10 +234,10 @@
 
 <header>
     <h1>Cafe Cream</h1>
-    <div class="subtitle">Sip... Lip... Enjoy</div>
+    <div class="subtitle">Open Daily: 11:00 AM - 11:00 PM</div>
     
     <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search for Paneer, Oreo, Pizza...">
+        <input type="text" id="searchInput" placeholder="Search for Paneer, Maggi, Cad B...">
     </div>
 
     <div class="nav-wrapper" id="categoryNav">
@@ -242,6 +249,7 @@
 
 <footer>
     Cafe Cream © 2026<br>
+    <a href="https://instagram.com/cafe_cream_dy" class="insta-link">@CAFE_CREAM_DY</a><br>
     Digitized Menu
 </footer>
 
@@ -249,53 +257,149 @@
     // --- CONFIGURATION & DATA ---
     const menuData = [
         {
-            category: "Jumbo Sandwich",
+            category: "Moka Cold Coffee",
+            headers: ["Price"],
+            items: [
+                { name: "Moka", prices: [30] },
+                { name: "Moka Crush", prices: [40] },
+                { name: "Moka Thunder", prices: [40] },
+                { name: "White Moka", prices: [40] },
+                { name: "Choco Moka", prices: [40] },
+                { name: "Choco Moka Crush", prices: [50] },
+                { name: "Choco Moka Thunder", prices: [50] },
+                { name: "Hazelnut Moka", prices: [50] },
+                { name: "Hazelnut Moka Crush", prices: [60] },
+                { name: "Hazelnut Moka Thunder", prices: [60] },
+                { name: "Caramel Moka", prices: [50] },
+                { name: "Caramel Moka Crush", prices: [60] },
+                { name: "Caramel Moka Thunder", prices: [60] }
+            ]
+        },
+        {
+            category: "Choco Cad B",
+            headers: ["Half", "Full"],
+            items: [
+                { name: "Choco Cad B", prices: [70, 80] },
+                { name: "Choco Cad M", prices: [70, 80] },
+                { name: "White Choco Cad B", prices: [70, 80] },
+                { name: "Day & Night Choco Cad B", prices: [80, 90] },
+                { name: "Kit-Kat Choco Cad B", prices: [80, 90] },
+                { name: "Munch Choco Cad B", prices: [80, 90] },
+                { name: "Perk Choco Cad B", prices: [80, 90] },
+                { name: "Bournvita Choco Cad B", prices: [80, 90] },
+                { name: "Oreo Choco Cad B", prices: [80, 90] },
+                { name: "Black Forest Choco Cad B", prices: [90, 100] },
+                { name: "Choco Brownie Cad B", prices: [120, 140] }
+            ]
+        },
+        {
+            category: "Special Shakes",
+            headers: ["Price"],
+            items: [
+                { name: "Choco Brownie Shake", prices: [60] },
+                { name: "Choco Brownie Shake Ice Cream", prices: [80] },
+                { name: "Oreo Shake", prices: [50] },
+                { name: "Kitkat Shake", prices: [50] },
+                { name: "Blackforest Shake", prices: [50] },
+                { name: "Chocolate Shake", prices: [50] },
+                { name: "Bournvita Shake", prices: [50] },
+                { name: "5 Star Shake", prices: [50] },
+                { name: "Perk Shake", prices: [50] },
+                { name: "Munch Shake", prices: [50] },
+                { name: "Bourbon Shake", prices: [50] },
+                { name: "Hide & Seek Shake", prices: [50] }
+            ]
+        },
+        {
+            category: "Fresh Shakes",
+            headers: ["Price"],
+            items: [
+                { name: "Vanila Shake", prices: [40] },
+                { name: "Strawberry Shake", prices: [40] },
+                { name: "Pista Shake", prices: [40] },
+                { name: "Rose Shake", prices: [40] },
+                { name: "Butter Scotch Shake", prices: [40] },
+                { name: "Black Current Shake", prices: [40] },
+                { name: "Mango Shake", prices: [50] },
+                { name: "Gulkand Shake", prices: [60] },
+                { name: "Dry Fruit Shake", prices: [60] }
+            ]
+        },
+        {
+            category: "Fresh Mastani",
+            headers: ["Price"],
+            items: [
+                { name: "Mango Mastani", prices: [80] },
+                { name: "Strawberry Mastani", prices: [80] },
+                { name: "Chocolate Mastani", prices: [80] },
+                { name: "Pista Mastani", prices: [80] },
+                { name: "Gulkand Mastani", prices: [80] },
+                { name: "Mix Fruit Mastani", prices: [80] },
+                { name: "Butter Scotch Mastani", prices: [80] },
+                { name: "Vanila Mastani", prices: [80] },
+                { name: "Dry Fruit Mastani", prices: [100] },
+                { name: "Special Mastani", prices: [110] }
+            ]
+        },
+        {
+            category: "Sandwich",
             headers: ["Normal", "Grill"],
             items: [
                 { name: "Chutney Sandwich", prices: [40, 50] },
                 { name: "Chutney Cheese Sandwich", prices: [50, 60] },
-                { name: "Veg Sandwich", prices: [60, 70] },
-                { name: "Veg Cheese Sandwich", prices: [80, 90] },
-                { name: "Veg Schezwan Sandwich", prices: [80, 90] },
-                { name: "Veg Cheese Schezwan", prices: [90, 100] },
-                { name: "Chocolate Sandwich", prices: [70, 80] },
-                { name: "Chocolate Cheese Sandwich", prices: [90, 100] }
+                { name: "Bread Butter Sandwich", prices: [30, 40] },
+                { name: "Bread Butter Cheese Sandwich", prices: [40, 50] },
+                { name: "Veggie Sandwich", prices: [60, 70] },
+                { name: "Veggie Cheese Sandwich", prices: [80, 90] },
+                { name: "Nutrella Chocolate Sandwich", prices: [70, 80] }
             ]
         },
         {
             category: "Special Sandwich",
-            headers: ["Normal", "Grill"],
+            headers: ["Grill"],
             items: [
-                { name: "Sweet Corn Sandwich", prices: [80, 90] },
-                { name: "Sweet Corn Cheese", prices: [90, 100] },
-                { name: "Paneer Sandwich", prices: [90, 100] },
-                { name: "Paneer Cheese Sandwich", prices: [100, 120] },
-                { name: "Paneer Schezwan", prices: [120, 140] },
-                { name: "Paneer Schezwan Cheese", prices: [130, 150] },
-                { name: "Tikki Sandwich", prices: [120, 140] },
-                { name: "Club Sandwich", prices: [80, 90] },
-                { name: "Club Cheese Sandwich", prices: [90, 100] },
-                { name: "Cafe Cream Special", prices: [130, 150] },
-                { name: "Cafe Cream Special Cheese", prices: [170, 180] }
+                { name: "Veg Club Sandwich", prices: [90] },
+                { name: "Veg Club Cheese Sandwich", prices: [100] },
+                { name: "Cheese Spicy Capsicum", prices: [80] },
+                { name: "Spicy Paneer", prices: [100] },
+                { name: "Spicy Paneer Cheese", prices: [120] },
+                { name: "Veg Tikki Sandwich", prices: [120] },
+                { name: "Veg Cheese Tikki Sandwich", prices: [140] },
+                { name: "Paneer Jalapeno Cheese", prices: [100] },
+                { name: "Garlic Cheese Burst", prices: [120] },
+                { name: "Sweet Corn Sandwich", prices: [90] },
+                { name: "Sweet Corn Cheese Sandwich", prices: [100] },
+                { name: "Paneer Sandwich", prices: [100] },
+                { name: "Paneer Cheese Sandwich", prices: [120] },
+                { name: "Schezwan Sandwich", prices: [100] },
+                { name: "Schezwan Cheese Sandwich", prices: [120] },
+                { name: "Schezwan Paneer Sandwich", prices: [130] },
+                { name: "Schezwan Cheese Paneer", prices: [150] }
             ]
         },
         {
             category: "Burgers",
-            headers: ["Normal", "Cheese"],
+            headers: ["Price"],
             items: [
-                { name: "Veg Burger", prices: [50, 60] },
-                { name: "Veg Schezwan Burger", prices: [60, 70] },
-                { name: "Spicy Chilli Burger", prices: [70, 80] },
-                { name: "Paneer Burger", prices: [80, 90] },
-                { name: "Paneer Crispy Burger", prices: [100, 120] },
-                { name: "Double Tikki Burger", prices: [80, 90] },
-                { name: "Double Tikki Schezwan", prices: [90, 100] },
-                { name: "Double Tikki Paneer", prices: [110, 130] },
-                { name: "Special Cafe Cream Burger", prices: [130, 150] }
+                { name: "Veg Burger", prices: [50] },
+                { name: "Veg Cheese Burger", prices: [60] },
+                { name: "Cheese Spicy Burger", prices: [70] },
+                { name: "Cheese Chilli Garlic Burger", prices: [80] },
+                { name: "Schezwan Burger", prices: [60] },
+                { name: "Schezwan Cheese Burger", prices: [70] },
+                { name: "Paneer Burger", prices: [80] },
+                { name: "Paneer Cheese Burger", prices: [100] },
+                { name: "Cheese American Mustard", prices: [80] },
+                { name: "Double Decker Burger", prices: [80] },
+                { name: "Double Decker Cheese", prices: [90] },
+                { name: "Double Decker Paneer", prices: [110] },
+                { name: "Double Decker Cheese Paneer", prices: [130] },
+                { name: "Double Decker Schezwan", prices: [90] },
+                { name: "Double Decker Cheese Schezwan", prices: [100] }
             ]
         },
         {
-            category: "Pizza & Fries",
+            category: "Pizza",
             headers: ["Price"],
             items: [
                 { name: "Margherita Pizza", prices: [100] },
@@ -306,60 +410,54 @@
                 { name: "Spicy Delight Pizza", prices: [130] },
                 { name: "Veggie Paneer Pizza", prices: [150] },
                 { name: "Cheese Burst Pizza", prices: [150] },
-                { name: "Tandoori Paneer Pizza", prices: [160] },
-                { name: "Peri Peri Paneer Pizza", prices: [160] },
-                { name: "Special Cafe Cream Pizza", prices: [200] },
-                { name: "Salted French Fries", prices: [70] },
+                { name: "Tandoori Paneer Pizza", prices: [170] },
+                { name: "Peri Peri Paneer Pizza", prices: [170] },
+                { name: "Special Cafe Cream Pizza", prices: [200] }
+            ]
+        },
+        {
+            category: "Garlic Bread",
+            headers: ["Price"],
+            items: [
+                { name: "Cheese Garlic Bread", prices: [80] },
+                { name: "Cheese Chilli Garlic Bread", prices: [100] },
+                { name: "Sweetcorn Cheese Garlic Bread", prices: [100] },
+                { name: "Onion Cheese Garlic Bread", prices: [100] },
+                { name: "Veggie Cheese Garlic Bread", prices: [110] },
+                { name: "Cheese Burst Loaded Garlic Bread", prices: [130] }
+            ]
+        },
+        {
+            category: "Maggi",
+            headers: ["Price"],
+            items: [
+                { name: "Masala Maggi", prices: [40] },
+                { name: "Veggie Maggi", prices: [50] },
+                { name: "Veg Cheese Maggi", prices: [70] },
+                { name: "Schezwan Maggi", prices: [50] },
+                { name: "Schezwan Cheese Maggi", prices: [70] },
+                { name: "Sweet Corn Maggi", prices: [60] },
+                { name: "Sweet Corn Cheese Maggi", prices: [80] },
+                { name: "Onion Masala Maggi", prices: [50] },
+                { name: "Tomato Masala Maggi", prices: [50] },
+                { name: "Veggie Paneer Maggi", prices: [90] },
+                { name: "Veggie Cheese Paneer Maggi", prices: [110] },
+                { name: "Peri Peri Masala Maggi", prices: [50] },
+                { name: "Peri Peri Masala Cheese Maggi", prices: [70] }
+            ]
+        },
+        {
+            category: "Fries",
+            headers: ["Price"],
+            items: [
+                { name: "Salted Fries", prices: [70] },
                 { name: "Masala Fries", prices: [80] },
-                { name: "Cheesy Masala Fries", prices: [90] },
-                { name: "Peri Peri Fries", prices: [80] }
-            ]
-        },
-        {
-            category: "Moka Cold Coffee",
-            headers: ["Price"],
-            items: [
-                { name: "Moka", prices: [25] },
-                { name: "Moka Crush", prices: [35] },
-                { name: "Moka Thunder", prices: [35] },
-                { name: "White Moka", prices: [35] },
-                { name: "Choco Moka", prices: [35] },
-                { name: "Choco Moka Crush", prices: [45] },
-                { name: "Hazelnut Moka", prices: [45] },
-                { name: "Caramel Moka", prices: [40] },
-                { name: "Bournvita Moka", prices: [50] },
-                { name: "Kit Kat Moka", prices: [50] }
-            ]
-        },
-        {
-            category: "Choco Cad B",
-            headers: ["Half", "Full"], /* FIXED: Was Normal/Grill */
-            items: [
-                { name: "Choco Cad B", prices: [60, 70] },
-                { name: "Choco Cad M", prices: [60, 70] },
-                { name: "White Choco Cad", prices: [60, 70] },
-                { name: "Day & Night Coco Cad", prices: [80, 90] },
-                { name: "Kit Kat Choco Cad", prices: [80, 90] },
-                { name: "5 Star Choco Cad", prices: [80, 90] },
-                { name: "Oreo Choco Cad", prices: [90, 100] },
-                { name: "Bourbon Choco Cad", prices: [90, 100] },
-                { name: "Black Forest Choco Cad", prices: [90, 100] },
-                { name: "Special Choco Cad", prices: [110, 120] }
-            ]
-        },
-        {
-            category: "Mastani & Shakes",
-            headers: ["Price"],
-            items: [
-                { name: "Mango Mastani", prices: [80] },
-                { name: "Chocolate Mastani", prices: [80] },
-                { name: "Dry Fruit Mastani", prices: [100] },
-                { name: "Special Mastani", prices: [110] },
-                { name: "Chocolate Shake", prices: [50] },
-                { name: "Choco Brownie Shake", prices: [60] },
-                { name: "Oreo Shake", prices: [50] },
-                { name: "KitKat Shake", prices: [50] },
-                { name: "Red Velvet Shake", prices: [50] }
+                { name: "Kolhapuri Fries", prices: [80] },
+                { name: "Swiss Cheese Fries", prices: [90] },
+                { name: "Liquid Cheese Fries", prices: [90] },
+                { name: "Tandoori Fries", prices: [80] },
+                { name: "Schezwan Fries", prices: [80] },
+                { name: "Maggi Masala Fries", prices: [80] }
             ]
         },
         {
@@ -367,11 +465,19 @@
             headers: ["Price"],
             items: [
                 { name: "Hot Coffee", prices: [30] },
+                { name: "Hot Bournvita", prices: [30] },
                 { name: "Hot Chocolate", prices: [40] },
+                { name: "Black Coffee", prices: [20] },
                 { name: "Choco Crunch Sundae", prices: [90] },
-                { name: "Double Fudge Sundae", prices: [90] },
-                { name: "Mix Fruit Sundae", prices: [130] },
-                { name: "Titanic Sundae", prices: [140] }
+                { name: "Double Fudge Sundae", prices: [90] }
+            ]
+        },
+        {
+            category: "Extras",
+            headers: ["Price"],
+            items: [
+                { name: "Extra Cheese", prices: [20] },
+                { name: "Extra Mayonnaise", prices: [20] }
             ]
         }
     ];
